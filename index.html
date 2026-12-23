@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety Client — Cliente de Minecraft para PvP</title>
+<meta name="description" content="Safety Client: cliente de Minecraft: Java Edition para Fabric (1.20.1 a 1.21.11) con más de 40 módulos, Kill Effects, Hit Effects y cosméticos. Se instala con Safety Launcher.">
+<meta name="theme-color" content="#060607">
+<meta property="og:title" content="Safety Client">
+<meta property="og:description" content="Cliente de Minecraft para PvP: módulos, Kill Effects, Hit Effects y cosméticos. Fabric 1.20.1 – 1.21.11.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 113 74'%3E%3Cpath fill='%23fff' stroke='%23000' stroke-width='4' stroke-linejoin='miter' d='M41.5 2.0 L103.0 2.0 L84.9 16.8 L48.4 16.8 L36.1 26.8 L61.3 40.2 L29.0 40.6 L13.6 26.6Z M100.1 38.4 L82.7 23.2 L49.0 23.2 L44.1 27.4 L72.6 38.9 L76.3 41.8 L64.0 50.5 L65.1 47.0 L25.3 46.8 L2.0 63.4 L73.1 63.4Z'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#060607;--card:#0e0e10;--line:#1d1d21;--line2:#2a2a30;--text:#f4f4f5;--sub:#9a9aa3;--dim:#62626b;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(6,6,7,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+nav{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px;font-size:18px}
+.brand svg{width:34px;height:auto}
+.links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--sub)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid var(--line2);transition:transform .15s,background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);border-color:#4a4a52}
+.btn.primary{background:#fff;color:#000;border-color:#fff}
+.btn.primary:hover{background:#e7e7ea}
+.btn.small{height:38px;padding:0 16px;font-size:14px}
+.btn svg{width:18px;height:18px}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;padding-top:68px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:3px;color:var(--sub);text-transform:uppercase;border:1px solid var(--line2);padding:7px 14px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+h1{font-size:clamp(46px,7vw,92px);line-height:.95;letter-spacing:-3px;font-weight:900;margin:22px 0 20px}
+h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #f4f4f5}
+.lead{font-size:18px;line-height:1.6;color:var(--sub);max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.meta{margin-top:18px;font-size:13px;color:var(--dim)}
+.viewer{position:relative;width:100%;height:min(78vh,680px);cursor:grab}
+.viewer:active{cursor:grabbing}
+.viewer canvas{display:block}
+.hint{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--dim);pointer-events:none}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:30px 0;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:40px;font-weight:900;letter-spacing:-1px}
+.stat span{font-size:13px;color:var(--sub)}
+/* sections */
+section{padding:120px 0}
+.kicker{font-size:12px;letter-spacing:3px;color:var(--sub);text-transform:uppercase}
+h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-1.8px;line-height:1.02;font-weight:900;margin:14px 0 16px}
+.sec-lead{color:var(--sub);font-size:17px;line-height:1.6;max-width:640px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+/* studio */
+.studio{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;margin-top:48px;align-items:stretch}
+.stage{position:relative;border:1px solid var(--line);border-radius:var(--r);height:600px;overflow:hidden;background:radial-gradient(60% 50% at 50% 70%,#121216 0%,transparent 70%)}
+.stage .viewer{height:100%}
+.panel{display:flex;flex-direction:column;gap:18px}
+.tabs{display:inline-flex;padding:5px;border:1px solid var(--line);border-radius:999px;gap:4px;align-self:flex-start}
+.tab{border:0;background:none;color:var(--sub);font:inherit;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer}
+.tab.on{background:#fff;color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:14px;font-weight:600;padding:10px 16px;border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s;display:flex;align-items:center;gap:8px}
+.chip:hover{border-color:#4a4a52}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c,#fff)}
+.chip i.sw{width:14px;height:14px;border-radius:4px}
+.cosgroup{display:grid;gap:10px;margin-top:6px}.cosgroup>b{font-size:12px;color:var(--sub);font-weight:600}
+.fxcard{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--card)}
+.fxcard h3{font-size:26px;font-weight:800;letter-spacing:-.5px;margin:10px 0 8px}
+.fxcard p{color:var(--sub);line-height:1.6}
+.rar{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--c,#fff);border:1px solid color-mix(in srgb,var(--c,#fff) 45%,transparent);padding:5px 10px;border-radius:999px}
+.note{font-size:12px;color:var(--dim);line-height:1.5}
+/* colección */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:40px}
+.item{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);transition:border-color .2s,transform .2s}
+.item:hover{border-color:var(--line2);transform:translateY(-2px)}
+.item b{display:flex;align-items:center;gap:9px;font-size:16px}
+.item b i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.item p{color:var(--sub);font-size:13.5px;line-height:1.55;margin-top:8px}
+.item small{display:block;margin-top:12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rc);font-weight:800}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.feat{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:var(--card)}
+.feat svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:18px;margin:16px 0 8px}
+.feat p{color:var(--sub);font-size:14.5px;line-height:1.6}
+.vers{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.ver{font-family:ui-monospace,Consolas,monospace;font-size:14px;border:1px solid var(--line2);border-radius:10px;padding:8px 12px;color:#dcdce0}
+/* descarga */
+.download{border:1px solid var(--line);border-radius:28px;padding:64px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;background:radial-gradient(80% 120% at 100% 0%,#17171c 0%,var(--card) 60%)}
+.steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:flex-start;color:var(--sub);line-height:1.5}
+.steps li:before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.smartscreen{margin-top:22px;border:1px solid var(--line2);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.03);max-width:560px}
+.smartscreen b{display:block;font-size:14px;margin-bottom:6px}
+.smartscreen p{color:var(--sub);font-size:13.5px;line-height:1.6}
+.smartscreen strong{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);font-size:13px;line-height:1.7}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:100px}
+  .lead{margin:0 auto}.cta{justify-content:center}
+  .viewer{height:440px}
+  .links{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat{border-bottom:1px solid var(--line)}
+  .studio{grid-template-columns:1fr}.stage{height:440px}
+  .feats{grid-template-columns:1fr}
+  .download{grid-template-columns:1fr;padding:36px}
+  section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#top"><svg viewBox="-4 -4 113 74" aria-hidden="true"><path fill="#fff" d="M41.5 2.0 L103.0 2.0 L84.9 16.8 L48.4 16.8 L36.1 26.8 L61.3 40.2 L29.0 40.6 L13.6 26.6Z M100.1 38.4 L82.7 23.2 L49.0 23.2 L44.1 27.4 L72.6 38.9 L76.3 41.8 L64.0 50.5 L65.1 47.0 L25.3 46.8 L2.0 63.4 L73.1 63.4Z"/></svg>Safety</a>
+  <div class="links"><a href="#efectos">Efectos</a><a href="#coleccion">Colección</a><a href="#cosmeticos">Cosméticos</a><a href="#cliente">Cliente</a></div>
+  <a class="btn small primary" href="#descargar">Descargar</a>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <span class="eyebrow"><i></i>Fabric · 1.20.1 – 1.21.11</span>
+    <h1>Safety<span>Client</span></h1>
+    <p class="lead">El cliente de Minecraft para PvP con más de 40 módulos, Kill Effects, Hit Effects y cosméticos propios. Todo se instala solo con Safety Launcher.</p>
+    <div class="cta">
+      <a class="btn primary" href="#descargar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Descargar para Windows</a>
+      <a class="btn" href="https://discord.gg/vPAwzvPkDe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.8-.9l.4-.3a12.2 12.2 0 0 0 11.6 0l.4.3a11 11 0 0 1-1.8.9l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.7 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Zm6.6 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Z"/></svg>Únete al Discord</a>
+    </div>
+    <p class="meta">Gratis · Windows 10 y 11 · Requiere Minecraft: Java Edition</p>
+  </div>
+  <div class="viewer" id="hero-viewer" aria-label="Jugador de Minecraft en 3D con la capa de Safety"><span class="hint">Arrastra para girar</span></div>
+</div>
+
+<div class="wrap"><div class="stats reveal">
+  <div class="stat"><b>18</b><span>versiones de Minecraft</span></div>
+  <div class="stat"><b>40+</b><span>módulos</span></div>
+  <div class="stat"><b>37</b><span>Kill Effects</span></div>
+  <div class="stat"><b>9</b><span>Hit Effects</span></div>
+</div></div>
+
+<section id="efectos"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Combat Effects</span>
+    <h2>Cada kill,<br>un espectáculo.</h2>
+    <p class="sec-lead">Elige un Kill Effect y un Hit Effect desde el módulo Combat Effects y pruébalos al instante con un botón. Solo los ves tú: no cambian nada del servidor.</p>
+  </div>
+  <div class="studio reveal">
+    <div class="stage"><div class="viewer" id="fx-viewer" aria-label="Vista previa del efecto en un jugador 3D"><span class="hint">Arrastra para girar</span></div></div>
+    <div class="panel">
+      <div class="tabs"><button class="tab on" data-tab="kill">Kill Effects</button><button class="tab" data-tab="hit">Hit Effects</button></div>
+      <div class="chips" data-panel="kill">
+        <button class="chip" data-mode="kill" data-fx="UFO Abduction" style="--c:#7CFF6B"><i></i>UFO Abduction</button>
+        <button class="chip" data-mode="kill" data-fx="Black Hole" style="--c:#8A3CFF"><i></i>Black Hole</button>
+        <button class="chip" data-mode="kill" data-fx="Lightning" style="--c:#6FA8FF"><i></i>Lightning</button>
+        <button class="chip" data-mode="kill" data-fx="Tornado" style="--c:#C9D3DC"><i></i>Tornado</button>
+        <button class="chip" data-mode="kill" data-fx="Ice Burst" style="--c:#9EE8FF"><i></i>Ice Burst</button>
+        <button class="chip" data-mode="kill" data-fx="Soul Release" style="--c:#7FFFE0"><i></i>Soul Release</button>
+      </div>
+      <div class="chips" data-panel="hit" hidden>
+        <button class="chip" data-mode="hit" data-fx="Destello" style="--c:#fff"><i></i>Destello</button>
+        <button class="chip" data-mode="hit" data-fx="Corte" style="--c:#E8F0FF"><i></i>Corte</button>
+        <button class="chip" data-mode="hit" data-fx="Chispas" style="--c:#FFD45C"><i></i>Chispas</button>
+        <button class="chip" data-mode="hit" data-fx="Onda" style="--c:#9FD8FF"><i></i>Onda</button>
+        <button class="chip" data-mode="hit" data-fx="Rayo" style="--c:#6FA8FF"><i></i>Rayo</button>
+        <button class="chip" data-mode="hit" data-fx="Corazones" style="--c:#FF3B5C"><i></i>Corazones</button>
+      </div>
+      <div class="fxcard">
+        <span class="rar" id="fx-rarity">Épico</span>
+        <h3 id="fx-name">UFO Abduction</h3>
+        <p id="fx-desc"></p>
+      </div>
+      <p class="note">Vista previa animada para la web, inspirada en el efecto del juego. En Minecraft se ve con los modelos y partículas del cliente.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="coleccion" style="padding-top:0"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Colección completa</span>
+    <h2>22 Kill Effects nuevos.</h2>
+    <p class="sec-lead">Más los efectos clásicos de partículas y los Common de Safety. Cuatro rarezas: Raro, Épico, Legendario y Mítico.</p>
+  </div>
+  <div class="grid reveal" id="col-grid"></div>
+</div></section>
+
+<section id="cosmeticos" style="padding-top:20px"><div class="wrap">
+  <div class="studio reveal" style="grid-template-columns:1.1fr 1fr">
+    <div class="panel" style="justify-content:center">
+      <span class="kicker">Cosméticos</span>
+      <h2>Tu estilo,<br>en 3D.</h2>
+      <p class="sec-lead">Capas, alas, halos, coronas, auras y mascotas. Combínalos desde la tienda y el armario de Safety, dentro del juego.</p>
+      <div class="cosgroup"><b>Capas</b><div class="chips">
+        <button class="chip" data-cape="aurora"><i class="sw" style="background:linear-gradient(160deg,#0b1636,#1ec8a0 55%,#a35cff)"></i>Aurora Boreal</button>
+        <button class="chip" data-cape="galaxy"><i class="sw" style="background:linear-gradient(160deg,#1b0d3a,#6b3cff)"></i>Galaxia</button>
+        <button class="chip" data-cape="fire"><i class="sw" style="background:linear-gradient(160deg,#3a0c00,#ff8a1e)"></i>Fuego</button>
+        <button class="chip" data-cape="royal"><i class="sw" style="background:linear-gradient(160deg,#141826,#f2c04a)"></i>Real</button>
+        <button class="chip" data-cape="legendary"><i class="sw" style="background:linear-gradient(160deg,#16120a,#f6c34c)"></i>Legendaria</button>
+      </div></div>
+      <div class="cosgroup"><b>Alas y extras</b><div class="chips">
+        <button class="chip" data-cos="alas">Alas de Safety</button>
+        <button class="chip" data-cos="halo">Halo</button>
+        <button class="chip" data-cos="corona">Corona</button>
+        <button class="chip" data-cos="aura">Aura</button>
+      </div></div>
+      <div class="cosgroup" id="wing-colors" hidden><b>Color de las alas</b><div class="chips">
+        <button class="chip" data-wcol="plata"><i class="sw" style="background:#e9e9ef"></i>Plata</button>
+        <button class="chip" data-wcol="noche"><i class="sw" style="background:#303036;outline:1px solid #555"></i>Noche</button>
+        <button class="chip" data-wcol="violeta"><i class="sw" style="background:#8a5cff"></i>Violeta</button>
+      </div></div>
+      <p class="note">Las capas y las alas son las texturas y el modelo del cliente. El color de las alas se elige en el juego.</p>
+    </div>
+    <div class="stage"><div class="viewer" id="cos-viewer" aria-label="Jugador 3D con cosméticos"><span class="hint">Arrastra para girar</span></div></div>
+  </div>
+</div></section>
+
+<section id="cliente"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">El cliente</span>
+    <h2>Todo lo que necesitas<br>para el PvP.</h2>
+  </div>
+  <div class="feats reveal">
+    <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><h3>Más de 40 módulos</h3><p>Keystrokes, CPS, FPS, Ping, Coordenadas, Armor HUD, Potion HUD, Zoom, Freelook, Toggle Sprint, Hit Color, Hit Sound y mucho más.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M5 9l7-6 7 6v12H5z"/><path d="M9 21v-6h6v6"/></svg><h3>Menú propio</h3><p>Un menú con buscador, favoritos y cuadrícula de módulos con íconos. Cada módulo tiene sus ajustes y botones para volver a los valores por defecto.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><h3>HUD a tu gusto</h3><p>Mueve y escala cada elemento del HUD con el editor. Temas oscuros y color de acento configurable.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg><h3>Combat Effects</h3><p>Kill Effects y Hit Effects con vista de prueba, sin depender de otros módulos. Solo visuales, del lado del cliente.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h3>Perfiles y códigos</h3><p>Guarda varias configuraciones y compártelas con tus amigos con un código.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Pensado para rendir</h3><p>Incluye Lithium, FerriteCore e ImmediatelyFast, y presets de vídeo de un clic que guardan una copia de tus gráficos.</p></div>
+  </div>
+  <div class="reveal" style="margin-top:56px">
+    <span class="kicker">Versiones compatibles · Fabric</span>
+    <div class="vers"><span class="ver">1.20.1</span><span class="ver">1.20.2</span><span class="ver">1.20.3</span><span class="ver">1.20.4</span><span class="ver">1.20.5</span><span class="ver">1.20.6</span><span class="ver">1.21</span><span class="ver">1.21.1</span><span class="ver">1.21.2</span><span class="ver">1.21.3</span><span class="ver">1.21.4</span><span class="ver">1.21.5</span><span class="ver">1.21.6</span><span class="ver">1.21.7</span><span class="ver">1.21.8</span><span class="ver">1.21.9</span><span class="ver">1.21.10</span><span class="ver">1.21.11</span></div>
+  </div>
+</div></section>
+
+<section id="descargar" style="padding-top:0"><div class="wrap">
+  <div class="download reveal">
+    <div>
+      <span class="kicker">Safety Launcher</span>
+      <h2>Instálalo en un minuto.</h2>
+      <p class="sec-lead">Safety Launcher descarga Minecraft, Fabric y Safety Client por ti. Crea un perfil, elige la versión y pulsa Jugar.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/fabrixxz13-stack/safety-launcher/releases/latest/download/Safety-Launcher-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Descargar Safety Launcher</a>
+        <a class="btn" href="https://discord.gg/vPAwzvPkDe" target="_blank" rel="noopener">Soporte en Discord</a>
+      </div>
+      <p class="meta">Windows 10 y 11 (64 bits) · Inicio de sesión con tu cuenta de Microsoft</p>
+      <div class="smartscreen">
+        <b>¿Windows dice "Windows protegió su PC"?</b>
+        <p>Es normal: el instalador todavía no tiene firma digital, así que Windows SmartScreen lo muestra la primera vez. Toca <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>. Descárgalo siempre desde esta página o desde el Discord oficial.</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>Descarga y abre el instalador de Safety Launcher.</li>
+      <li>Inicia sesión con la cuenta de Microsoft que tiene Minecraft: Java Edition.</li>
+      <li>Crea un perfil de Safety con tu versión y pulsa Jugar. El cliente se instala solo.</li>
+    </ol>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="row">
+    <a class="brand" href="#top"><svg viewBox="-4 -4 113 74" aria-hidden="true" style="width:26px"><path fill="#fff" d="M41.5 2.0 L103.0 2.0 L84.9 16.8 L48.4 16.8 L36.1 26.8 L61.3 40.2 L29.0 40.6 L13.6 26.6Z M100.1 38.4 L82.7 23.2 L49.0 23.2 L44.1 27.4 L72.6 38.9 L76.3 41.8 L64.0 50.5 L65.1 47.0 L25.3 46.8 L2.0 63.4 L73.1 63.4Z"/></svg>Safety Client</a>
+    <div style="display:flex;gap:22px"><a href="https://discord.gg/vPAwzvPkDe" target="_blank" rel="noopener">Discord</a><a href="#descargar">Descargar</a></div>
+  </div>
+  <p style="margin-top:22px">© 2026 BabyFabruuu_ (Safety). Todos los derechos reservados. Safety Client y Safety Launcher son software propietario: no se permite descompilarlos, extraer su código fuente, copiar sus modelos, efectos o cosméticos, ni redistribuirlos sin permiso por escrito.</p>
+  <p>Safety Client y Safety Launcher no son productos oficiales de Minecraft. No están aprobados por Mojang ni Microsoft ni asociados con ellos. Minecraft es una marca de Mojang AB.</p>
+  <p>Modelo 3D del jugador con <a href="https://github.com/bs-community/skinview3d" target="_blank" rel="noopener" style="text-decoration:underline">skinview3d</a> (MIT) y three.js (MIT). Skin y capa originales hechas para esta página.</p>
+</div></footer>
+
+<script>
+// Colección de Kill Effects (mismos nombres, rarezas y descripciones que en el cliente)
+(function(){
+  var R={"Raro":"#4FA6FF","Épico":"#B06CFF","Legendario":"#FFC23D","Mítico":"#FF5C8A"};
+  var E=[["Lightning","Raro","Una nube de tormenta descarga un rayo que carboniza a la víctima y la reduce a ceniza.","#6FA8FF"],["Ice Burst","Raro","El hielo trepa desde el suelo, encierra a la víctima en cristal y la hace estallar en esquirlas.","#9EE8FF"],["Blue Flames","Raro","Un círculo de fuego azul gira hacia la víctima y la consume en una columna de llamas frías.","#3D8BFF"],["Bubble Explosion","Raro","Burbujas atrapan a la víctima en una esfera que flota, tiembla y revienta en mil gotas.","#7FE3FF"],["Block Ascension","Raro","Bloques del terreno orbitan a la víctima, la encierran en una jaula y la aplastan.","#8BC34A"],["Dark Portal","Épico","Se abre un portal del vacío; sus tentáculos arrastran a la víctima hacia dentro y se cierra.","#9B4DFF"],["Crystal Storm","Épico","Una tormenta de cristales orbita, perfora a la víctima y la sella en un cúmulo de amatista.","#D57CFF"],["Soul Release","Épico","El alma abandona el cuerpo arrodillado y asciende entre espíritus hacia un haz de luz.","#7FFFE0"],["Tornado","Épico","Un tornado arranca bloques del suelo, eleva a la víctima en espiral y la lanza al cielo.","#C9D3DC"],["Energy Slash","Épico","Tres cortes de energía cian y violeta parten a la víctima en fragmentos de luz.","#4DEBFF"],["UFO Abduction","Épico","Un OVNI abduce a la víctima con su haz de luz y despega.","#7CFF6B"],["Golden Dragon","Legendario","Un dragón dorado emerge del suelo, se enrosca en la víctima, ruge y la convierte en oro.","#FFC93C"],["Meteor Strike","Legendario","Un meteorito en llamas cae del cielo sobre la víctima y abre un cráter de roca fundida.","#FF6A1F"],["Celestial Explosion","Legendario","Constelaciones y pilares de luz rodean a la víctima hasta que estalla en una supernova sagrada.","#FFF2B0"],["Phoenix","Legendario","Un fénix desciende, envuelve a la víctima con sus alas de fuego y renace entre plumas ardientes.","#FF8A1E"],["Monster Trap","Legendario","Una criatura de piedra y musgo surge del suelo y devora a la víctima.","#6B8F3A"],["Dimensional Crush","Legendario","Dos portales dimensionales aplastan a la víctima y dejan una grieta en el espacio.","#B45CFF"],["Black Hole","Mítico","Un agujero negro con disco de acreción estira a la víctima y la devora antes de colapsar.","#8A3CFF"],["Galaxy Collapse","Mítico","Una galaxia espiral gira alrededor de la víctima y colapsa sobre ella en una supernova.","#FF6FD8"],["Divine Transformation","Mítico","Mandalas sagrados, alas de luz y un halo: la víctima se transforma y asciende al cielo.","#FFE27A"],["Cosmic Dragon","Mítico","Un dragón de estrellas sale de una grieta del cielo, atraviesa a la víctima y la vuelve polvo estelar.","#5CE1FF"],["Cosmic Burst","Mítico","Anillos de estrellas comprimen a la víctima en un núcleo que estalla.","#FFD45C"]];
+  var g=document.getElementById("col-grid"); if(!g) return;
+  g.innerHTML=E.map(function(e){return '<div class="item" style="--c:'+e[3]+';--rc:'+R[e[1]]+'"><b><i></i>'+e[0]+'</b><p>'+e[2]+'</p><small>'+e[1]+'</small></div>';}).join("");
+})();
+</script>
+<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.156.1/build/three.module.js", "three/": "https://cdn.jsdelivr.net/npm/three@0.156.1/", "skinview-utils": "https://cdn.jsdelivr.net/npm/skinview-utils@0.7.1/build/index.js", "skinview3d": "https://cdn.jsdelivr.net/npm/skinview3d@3.4.1/libs/skinview3d.js"}}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
