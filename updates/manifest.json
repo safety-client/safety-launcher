@@ -1,11 +1,11 @@
 {
-    "serial":  1,
-    "notes":  "Tienda arreglada, mas FPS y ritmo estable, cosmeticos mas ligeros y estado en Discord",
+    "serial":  2,
+    "notes":  "Corregido en 1.20.1: los modulos vuelven a activarse desde el menu",
     "jars":  {
                  "1.20.1":  {
                                 "file":  "safety-client-1.20.1.jar",
-                                "sha256":  "374e571bfcf576a4d3b4f5a4993a3ccc2bfd9e2f831602bd8089783b32848ad9",
-                                "size":  23542285
+                                "sha256":  "e8d2cf87fe611395636126c03a2b1d9d8d7ae37f68712cda7464bf044185d82b",
+                                "size":  23542544
                             },
                  "1.21":  {
                               "file":  "safety-client-1.21.jar",
