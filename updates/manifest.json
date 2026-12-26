@@ -1,0 +1,29 @@
+{
+    "serial":  1,
+    "notes":  "Tienda arreglada, mas FPS y ritmo estable, cosmeticos mas ligeros y estado en Discord",
+    "jars":  {
+                 "1.20.1":  {
+                                "file":  "safety-client-1.20.1.jar",
+                                "sha256":  "374e571bfcf576a4d3b4f5a4993a3ccc2bfd9e2f831602bd8089783b32848ad9",
+                                "size":  23542285
+                            },
+                 "1.21":  {
+                              "file":  "safety-client-1.21.jar",
+                              "sha256":  "4ffd04b8afcd440c98426dbddaf174213d08a210b793de7872633bc2ec8b5cf9",
+                              "size":  21215300
+                          },
+                 "1.21.1":  {
+                                "file":  "safety-client-1.21.1.jar",
+                                "sha256":  "96cab586eef09a64306a20412dc86c3ae4dc8737f6f3d080d9e7da22cdb7815f",
+                                "size":  21506873
+                            },
+                 "1.21.11":  {
+                                 "file":  "safety-client-1.21.11.jar",
+                                 "sha256":  "6f2222f7e90b9e635361c4bad4df014f1ca812f70fcd8910cb86267ea2365d71",
+                                 "size":  21936113
+                             }
+             },
+    "addons":  {
+
+               }
+}
