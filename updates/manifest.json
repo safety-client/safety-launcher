@@ -1,6 +1,6 @@
 {
-    "serial":  3,
-    "notes":  "Codigos de perfil de 10 letras y numeros tambien en 1.21, 1.21.1 y 1.21.11",
+    "serial":  4,
+    "notes":  "Corregido en 1.21, 1.21.1 y 1.21.11: la tienda salia sin textos en algunos equipos. Codigos de perfil de 10 letras y numeros",
     "jars":  {
                  "1.20.1":  {
                                 "file":  "safety-client-1.20.1.jar",
@@ -9,18 +9,18 @@
                             },
                  "1.21":  {
                               "file":  "safety-client-1.21.jar",
-                              "sha256":  "677d6385d02150a0e44fa208fd4572489893e9fc03695c4c2fd5216b95292940",
-                              "size":  21151816
+                              "sha256":  "f24fa74166095fbbffc21b7cb3c11f5f903bf451bdaed17ce02b7908ff120414",
+                              "size":  22593720
                           },
                  "1.21.1":  {
                                 "file":  "safety-client-1.21.1.jar",
-                                "sha256":  "cc9f27d234a244a0db8207db4fb1efc3a756cd4d11a025cb48240602f4d7e110",
-                                "size":  21443279
+                                "sha256":  "6981be9c0ba5544b20024a6d2f61d1e4c26af2585251aaccb907375e23d6bb58",
+                                "size":  22885183
                             },
                  "1.21.11":  {
                                  "file":  "safety-client-1.21.11.jar",
-                                 "sha256":  "fc50e3f21e24d1c4e174b6a735dd0a157338f076c8e249e2b208854991331139",
-                                 "size":  21872765
+                                 "sha256":  "1abf57b66f46d17c12ad471be7aec976c9b7e369de350c3130b313a568d03370",
+                                 "size":  23314596
                              }
              },
     "addons":  {
