@@ -1,26 +1,26 @@
 {
-    "serial":  17,
-    "notes":  "8 máscaras nuevas para la cara. Tienda nueva con probador, menú nuevo y 5 colecciones: Ángel, Circo, Faraón, Pirata y Kawaii, con 9 capas animadas. ViewModel por mano. Partners muestra bien los cosméticos. Menos tirones: la conexión y las capas se cargan en segundo plano. Las capas ya no se cruzan con la cabeza ni con la armadura",
+    "serial":  18,
+    "notes":  "Bandanas y zapatos animados para las 16 colecciones, con colas que ondean al correr. Todas las bandanas se ven con cualquier cabeza o casco puesto. Zapatos y bandanas nuevos en la tienda y en cada colección",
     "jars":  {
                  "1.20.1":  {
                                 "file":  "safety-client-1.20.1.jar",
-                                "sha256":  "8214e9abdcb970c6f2368bb010420f016588ffcbda664871c2c486bbd2c7f627",
-                                "size":  26161324
+                                "sha256":  "ce7e530d93dba8bde16d9947564f38e149135a5ff0b9c6c8e6e1d27152d6f5d0",
+                                "size":  26167087
                             },
                  "1.21":  {
                               "file":  "safety-client-1.21.jar",
-                              "sha256":  "f4844555b5d17587fa9681b994c37f3b4556c096c3b3ad05ab28dc9e6bef6d88",
-                              "size":  25627122
+                              "sha256":  "26bf71229ee099cd8176278da284e93f162a9f34095e9ceb7c2fa66a80ed3364",
+                              "size":  25631660
                           },
                  "1.21.1":  {
                                 "file":  "safety-client-1.21.1.jar",
-                                "sha256":  "3a29211ecc7d28334fe78205a7635f43ba63430438a1d34fee7961569a04673e",
-                                "size":  25837176
+                                "sha256":  "6e1da89cd3092f679543081ea4847a36309618c23de84250a2fd8c166e0546cf",
+                                "size":  25841709
                             },
                  "1.21.11":  {
                                  "file":  "safety-client-1.21.11.jar",
-                                 "sha256":  "ce49e88872d9607c24c9ee0602bb2113ff0832075a8d678640daf6fb81e71753",
-                                 "size":  26139687
+                                 "sha256":  "11d762ea25c529fbee10619ecf8482325b387584445b447310c0db00916cbb90",
+                                 "size":  26144222
                              }
              },
     "addons":  {
