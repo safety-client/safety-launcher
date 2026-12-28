@@ -1,26 +1,26 @@
 {
-    "serial":  12,
-    "notes":  "Arreglado el error \"String too big\" al entrar a servidores con una cuenta de Microsoft sin Minecraft. Partners ya no puede cerrar el juego si falla una tarjeta. Nuevas formas de mira, 10 emotes nuevos y colores para los Visuals. Incluye el sistema solar, el Modo Patata, las manos animadas y los tipos de ViewModel",
+    "serial":  17,
+    "notes":  "8 máscaras nuevas para la cara. Tienda nueva con probador, menú nuevo y 5 colecciones: Ángel, Circo, Faraón, Pirata y Kawaii, con 9 capas animadas. ViewModel por mano. Partners muestra bien los cosméticos. Menos tirones: la conexión y las capas se cargan en segundo plano. Las capas ya no se cruzan con la cabeza ni con la armadura",
     "jars":  {
                  "1.20.1":  {
                                 "file":  "safety-client-1.20.1.jar",
-                                "sha256":  "fe50c940c7dd301c713168ac6e555c5ac37785caae6f1848687b33d85e157a80",
-                                "size":  25872505
+                                "sha256":  "8214e9abdcb970c6f2368bb010420f016588ffcbda664871c2c486bbd2c7f627",
+                                "size":  26161324
                             },
                  "1.21":  {
                               "file":  "safety-client-1.21.jar",
-                              "sha256":  "f382443d3aa86694d7777f03aa868d3b78bd47da33879f0274a6735f22927ab1",
-                              "size":  25324493
+                              "sha256":  "f4844555b5d17587fa9681b994c37f3b4556c096c3b3ad05ab28dc9e6bef6d88",
+                              "size":  25627122
                           },
                  "1.21.1":  {
                                 "file":  "safety-client-1.21.1.jar",
-                                "sha256":  "cc6512e2ff0dd34e3fb84f60c25b255bd2b788f7590afaa84aad9ab89051dba7",
-                                "size":  25534545
+                                "sha256":  "3a29211ecc7d28334fe78205a7635f43ba63430438a1d34fee7961569a04673e",
+                                "size":  25837176
                             },
                  "1.21.11":  {
                                  "file":  "safety-client-1.21.11.jar",
-                                 "sha256":  "c9e9235a5ad687de0b49c337a4ba3b59ecc8dd69107bf2de22a612dbf628a62a",
-                                 "size":  25836400
+                                 "sha256":  "ce49e88872d9607c24c9ee0602bb2113ff0832075a8d678640daf6fb81e71753",
+                                 "size":  26139687
                              }
              },
     "addons":  {
