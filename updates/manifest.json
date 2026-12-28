@@ -1,26 +1,26 @@
 {
-    "serial":  18,
-    "notes":  "Bandanas y zapatos animados para las 16 colecciones, con colas que ondean al correr. Todas las bandanas se ven con cualquier cabeza o casco puesto. Zapatos y bandanas nuevos en la tienda y en cada colección",
+    "serial":  20,
+    "notes":  "Nuevos cubrebocas: 6 pañuelos y 10 bandanas de ciclismo, con su propia página en la tienda. Arreglado el cierre del juego al abrir el Armario y las máscaras que no se veían. Bandanas y zapatos animados para las 16 colecciones",
     "jars":  {
                  "1.20.1":  {
                                 "file":  "safety-client-1.20.1.jar",
-                                "sha256":  "ce7e530d93dba8bde16d9947564f38e149135a5ff0b9c6c8e6e1d27152d6f5d0",
-                                "size":  26167087
+                                "sha256":  "cda5d09e80b431ffbe4c2e26bbc0e2f7a3a57069d4a6199233b2b858b77248f2",
+                                "size":  26212455
                             },
                  "1.21":  {
                               "file":  "safety-client-1.21.jar",
-                              "sha256":  "26bf71229ee099cd8176278da284e93f162a9f34095e9ceb7c2fa66a80ed3364",
-                              "size":  25631660
+                              "sha256":  "9dcd0ee0221415ef25082e0f24874ddba752830bf94e287817a74990723b20ce",
+                              "size":  25702855
                           },
                  "1.21.1":  {
                                 "file":  "safety-client-1.21.1.jar",
-                                "sha256":  "6e1da89cd3092f679543081ea4847a36309618c23de84250a2fd8c166e0546cf",
-                                "size":  25841709
+                                "sha256":  "e333a3c082983619ea56a2ba1a12eaa99821c03deaf71653d5c5ebc257249e9a",
+                                "size":  25912904
                             },
                  "1.21.11":  {
                                  "file":  "safety-client-1.21.11.jar",
-                                 "sha256":  "11d762ea25c529fbee10619ecf8482325b387584445b447310c0db00916cbb90",
-                                 "size":  26144222
+                                 "sha256":  "fec7b105958ae6070e023956a106e36ae9e2dcd35bbaece0561ec4f948023d28",
+                                 "size":  26189636
                              }
              },
     "addons":  {
