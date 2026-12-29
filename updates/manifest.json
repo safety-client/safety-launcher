@@ -1,26 +1,26 @@
 {
-    "serial":  22,
-    "notes":  "Bandanas de ciclismo más pequeñas y más bajas: ya no tapan los ojos ni cruzan los brazos. Pañuelos más bajos. Las capas de colección ya no llevan el adorno del cuello",
+    "serial":  26,
+    "notes":  "Nueva Workshop en Códigos: mira cómo queda la configuración de otros, cópiala o publica la tuya. Menú más rápido en 1.21 y 1.21.1. Más FPS con mucha gente con cosméticos en todas las versiones. El Modo Patata se aplica sin parones y el Dynamic Environment Optimizer ahora sí sube los FPS con gente cerca. La tienda y el menú de Esc ya no se cierran solos en algunos servidores",
     "jars":  {
                  "1.20.1":  {
                                 "file":  "safety-client-1.20.1.jar",
-                                "sha256":  "43a72b5a5a748253c156cad9821f686d4258684917d2fd2142b540b0fc0e5bb9",
-                                "size":  26142453
+                                "sha256":  "2c5ec3f335e76eec3ce41c42e1beb25de67d2b94e022c4c65d8f18558938f041",
+                                "size":  26189256
                             },
                  "1.21":  {
                               "file":  "safety-client-1.21.jar",
-                              "sha256":  "f657660180ffab0341b7e3a3bedaf989d82a040da73d59ee4b2c73a1a89542c6",
-                              "size":  25631158
+                              "sha256":  "ccff34114978587f402899f8dadc08e96fc935e4f8174554f04f324aa58fcbe9",
+                              "size":  25765086
                           },
                  "1.21.1":  {
                                 "file":  "safety-client-1.21.1.jar",
-                                "sha256":  "ff68547e2fd766bf26f2e241063aeae194af3632b6765629e58dac6a36216ae8",
-                                "size":  25841208
+                                "sha256":  "e5f45aa353a4bf2ff65f7882f8f331a7ddadd17212dde9ad2ee6e8a58900c1f4",
+                                "size":  25975134
                             },
                  "1.21.11":  {
                                  "file":  "safety-client-1.21.11.jar",
-                                 "sha256":  "ec226de3476724e254ffbbf7b461192753a79c177abc5960004d0e896d5a3989",
-                                 "size":  26119665
+                                 "sha256":  "e2612654893cd97ea310f62695c63b62d50005b29e12aa6611433de05a4e36ab",
+                                 "size":  26158954
                              }
              },
     "addons":  {
