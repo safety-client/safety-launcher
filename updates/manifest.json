@@ -1,26 +1,26 @@
 {
-    "serial":  27,
-    "notes":  "La tienda gasta mucha menos memoria y, si algo falla, se cierra ella y no tu juego. 7 colecciones nuevas: Eclipse, Dragón Esmeralda, Año 2027, Tigre Blanco, Cuervo Real, Ajedrez Real y Cupido Oscuro (se descargan solas una vez). Safety pide muchas menos cosas al servidor y, si está caído, te lo dice y se reconecta solo. Arreglado Command Macros, que se veía borroso en 1.21 y 1.21.1. Saturation Color ahora tiene también tono, brillo y contraste",
+    "serial":  28,
+    "notes":  "Las capas exclusivas ya no aparecen en la tienda, solo en el armario de quien las tiene, y ahora se ve su dibujo. Los perfiles ya no se pierden: hay copia de cada uno y un doble clic no los borra. Nuevo: Motion Blur, desenfoque de movimiento suave (en Visual, viene apagado)",
     "jars":  {
                  "1.20.1":  {
                                 "file":  "safety-client-1.20.1.jar",
-                                "sha256":  "7fbeaae7ead3191cb5131c1405996da1376ec862e0477ad8373f88109f3c34d6",
-                                "size":  26048646
+                                "sha256":  "570624210055e6d55d1076557cc0279cc1f55533b2007be0fc9db6aa664f887f",
+                                "size":  26084919
                             },
                  "1.21":  {
                               "file":  "safety-client-1.21.jar",
-                              "sha256":  "8dd079e4a06d442fc014bd79bff43406587a12e4f88d100ff6f3b0542a041221",
-                              "size":  25770279
+                              "sha256":  "6e4f47995d6b4e5b0d09d1a76a9746a506c586cd8818fe2a2f966b03ba0250b9",
+                              "size":  25806664
                           },
                  "1.21.1":  {
                                 "file":  "safety-client-1.21.1.jar",
-                                "sha256":  "bcaff0e40bd2555311fc450ca92e9d90d82b6cdd75739e15e2c7550e6cf9ba4d",
-                                "size":  25980326
+                                "sha256":  "e9796021aae96c3578b91d2f19e1a114e9a6bb780f444f183672d770570305b3",
+                                "size":  26016711
                             },
                  "1.21.11":  {
                                  "file":  "safety-client-1.21.11.jar",
-                                 "sha256":  "d0ea39741c086773a8f95857c6d0f96ac9fadd149bed0a390fc5df199bb8fe3a",
-                                 "size":  26161915
+                                 "sha256":  "d96d247f249e5e9d9d3d0bf99cbbfb952e7423a4545e4a2804fc5a67aedebdca",
+                                 "size":  26198531
                              }
              },
     "addons":  {
