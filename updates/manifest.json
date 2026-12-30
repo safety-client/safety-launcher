@@ -1,26 +1,26 @@
 {
-    "serial":  26,
-    "notes":  "Nueva Workshop en Códigos: mira cómo queda la configuración de otros, cópiala o publica la tuya. Menú más rápido en 1.21 y 1.21.1. Más FPS con mucha gente con cosméticos en todas las versiones. El Modo Patata se aplica sin parones y el Dynamic Environment Optimizer ahora sí sube los FPS con gente cerca. La tienda y el menú de Esc ya no se cierran solos en algunos servidores",
+    "serial":  27,
+    "notes":  "La tienda gasta mucha menos memoria y, si algo falla, se cierra ella y no tu juego. 7 colecciones nuevas: Eclipse, Dragón Esmeralda, Año 2027, Tigre Blanco, Cuervo Real, Ajedrez Real y Cupido Oscuro (se descargan solas una vez). Safety pide muchas menos cosas al servidor y, si está caído, te lo dice y se reconecta solo. Arreglado Command Macros, que se veía borroso en 1.21 y 1.21.1. Saturation Color ahora tiene también tono, brillo y contraste",
     "jars":  {
                  "1.20.1":  {
                                 "file":  "safety-client-1.20.1.jar",
-                                "sha256":  "2c5ec3f335e76eec3ce41c42e1beb25de67d2b94e022c4c65d8f18558938f041",
-                                "size":  26189256
+                                "sha256":  "7fbeaae7ead3191cb5131c1405996da1376ec862e0477ad8373f88109f3c34d6",
+                                "size":  26048646
                             },
                  "1.21":  {
                               "file":  "safety-client-1.21.jar",
-                              "sha256":  "ccff34114978587f402899f8dadc08e96fc935e4f8174554f04f324aa58fcbe9",
-                              "size":  25765086
+                              "sha256":  "8dd079e4a06d442fc014bd79bff43406587a12e4f88d100ff6f3b0542a041221",
+                              "size":  25770279
                           },
                  "1.21.1":  {
                                 "file":  "safety-client-1.21.1.jar",
-                                "sha256":  "e5f45aa353a4bf2ff65f7882f8f331a7ddadd17212dde9ad2ee6e8a58900c1f4",
-                                "size":  25975134
+                                "sha256":  "bcaff0e40bd2555311fc450ca92e9d90d82b6cdd75739e15e2c7550e6cf9ba4d",
+                                "size":  25980326
                             },
                  "1.21.11":  {
                                  "file":  "safety-client-1.21.11.jar",
-                                 "sha256":  "e2612654893cd97ea310f62695c63b62d50005b29e12aa6611433de05a4e36ab",
-                                 "size":  26158954
+                                 "sha256":  "d0ea39741c086773a8f95857c6d0f96ac9fadd149bed0a390fc5df199bb8fe3a",
+                                 "size":  26161915
                              }
              },
     "addons":  {
