@@ -1,29 +1,11 @@
 {
-    "serial":  29,
-    "notes":  "Arreglado un cierre del juego con los fuegos artificiales. En 1.21.11 los contadores de Safety ya no desaparecen al usar F3+B u otra opción de F3. Motion Blur más ligero y suave. Las capas del armario se ven aunque lleves élitros. Los perfiles del launcher tienen copia y se recuperan si se dañan, una versión nueva empieza con tus perfiles de Safety, y tu último código se queda en Códigos",
-    "jars":  {
-                 "1.20.1":  {
-                                "file":  "safety-client-1.20.1.jar",
-                                "sha256":  "e891a8b3aff5da5941c2972ec0c634435c2abe1d8eb43bc1136580c5d977c6ba",
-                                "size":  26095908
-                            },
-                 "1.21":  {
-                              "file":  "safety-client-1.21.jar",
-                              "sha256":  "c376fc7195ecf520b0638a103a2d371916aa20199eb2219f605edd66229d83a9",
-                              "size":  25816933
-                          },
-                 "1.21.1":  {
-                                "file":  "safety-client-1.21.1.jar",
-                                "sha256":  "9c06e64385726a43bc697231bd889af09a6eeb73d61805b92ed539e129e15804",
-                                "size":  26026981
-                            },
-                 "1.21.11":  {
-                                 "file":  "safety-client-1.21.11.jar",
-                                 "sha256":  "e7486258ff0fad4b8c54301732f0fc2554f67f0fe27ad8bd6076811cd6c21fe3",
-                                 "size":  26209423
-                             }
-             },
-    "addons":  {
-
-               }
+  "serial": 30,
+  "notes": "La tienda vuelve a funcionar: Safety se muda a un servidor nuevo. Tu cuenta entra sola",
+  "jars": {
+    "1.20.1": {"file": "safety-client-1.20.1.jar", "sha256": "509946540990a891879b638c0c560c8972cb1cd1583df4e4854365014087bf48", "size": 26092123},
+    "1.21": {"file": "safety-client-1.21.jar", "sha256": "6e445caffe60a7b5b0353616741e7a7e6ef6a9ac4fd8cfa7dcb0bd86857c7085", "size": 25816922},
+    "1.21.1": {"file": "safety-client-1.21.1.jar", "sha256": "278f1e58195e03172ede7b088581e416fb9cdca217de5199bcd167d17cecb4c7", "size": 26026969},
+    "1.21.11": {"file": "safety-client-1.21.11.jar", "sha256": "10a06130e08ffc734df43631ea3b9a0d1cbeeab68658da596a9744f556444489", "size": 26209412}
+  },
+  "addons": {}
 }
