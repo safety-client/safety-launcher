@@ -1,15 +1,15 @@
 {
-  "serial": 32,
-  "notes": "Muchos más FPS con jugadores cerca, tienda arreglada en celulares, colecciones Fundador y Partner",
+  "serial": 33,
+  "notes": "Pase de batalla Agujero Negro: 50 niveles gratis con puntos, x2 y cosméticos exclusivos",
   "jars": {
-    "1.20.1": {"file": "safety-client-1.20.1.jar", "sha256": "bd84de4bc1ea76887220b34bf4eda48e4aab7cce477fbea8ca77f032275997d6", "size": 26175681},
+    "1.20.1": {"file": "safety-client-1.20.1.jar", "sha256": "e1b05bead502b26303ec0282d38d09faaeedb4fd3bb96277905a86d54b3237c8", "size": 25366098},
     "1.20.2": {"file": "safety-client-1.20.2.jar", "sha256": "28c861555e3b6f08788d8326289b65c30007836dd3d4e589f5512169980e25d3", "size": 20292598},
     "1.20.3": {"file": "safety-client-1.20.3.jar", "sha256": "c076d153d82c566035d243f29caa35f7ed626cb5d2b6e7fb7046ce5961d5b186", "size": 20111476},
     "1.20.4": {"file": "safety-client-1.20.4.jar", "sha256": "2fb9fb47e16b7b001e5a4b24bf8ca09883bdb3105ad495c2edbf975181303904", "size": 20358032},
     "1.20.5": {"file": "safety-client-1.20.5.jar", "sha256": "a195dc3ea0b02df599030db6851beccefc20cf10f7d8f35864f9de0e53e0d4de", "size": 20203128},
     "1.20.6": {"file": "safety-client-1.20.6.jar", "sha256": "13bd6f436776fcf67da0cdca1c865967ce15c3523af2eebaf8f629d438416e56", "size": 20070192},
-    "1.21": {"file": "safety-client-1.21.jar", "sha256": "847c2eefb720c921403992c2a9e993b2cc5d551f90699d3f50a0e2e0e46cc605", "size": 25900373},
-    "1.21.1": {"file": "safety-client-1.21.1.jar", "sha256": "7e0e0d2ab0a9a6b2842798846e68f827116f74fbd7a97bc695748e4867d9d665", "size": 26110421},
+    "1.21": {"file": "safety-client-1.21.jar", "sha256": "a8fbad472a2cdacf8b5ff182832a15dbce5d1f22e7886e52ea759777e1f8b1e4", "size": 25974105},
+    "1.21.1": {"file": "safety-client-1.21.1.jar", "sha256": "7bfa83a202c57daed32796c30e144b7ea3180813aea04716efb17db68d777947", "size": 26184153},
     "1.21.2": {"file": "safety-client-1.21.2.jar", "sha256": "aa02d808eeea75e851698003f07935c55cc9869ce1347b57e4d53ac0d828a659", "size": 20221751},
     "1.21.3": {"file": "safety-client-1.21.3.jar", "sha256": "013015509694c236b6b78a52814002e1e3d056830b684c5e2cda2ae9c6af65d9", "size": 20455255},
     "1.21.4": {"file": "safety-client-1.21.4.jar", "sha256": "548bee1151087eda4768f6d615629470a66cc7e8511d3e6fc0f764f89bc784e6", "size": 20653446},
@@ -19,7 +19,7 @@
     "1.21.8": {"file": "safety-client-1.21.8.jar", "sha256": "89df314234310a6e87f9ae5ad2d4d6baab4d1d8be3f77f885b17925904386b5d", "size": 21052258},
     "1.21.9": {"file": "safety-client-1.21.9.jar", "sha256": "674e6cfdbe0e796c4627d0aa9e5581f3a1abbfeaaf83aab3f16cadb8130917bd", "size": 21185705},
     "1.21.10": {"file": "safety-client-1.21.10.jar", "sha256": "078d31d0f9efed76ad5ced59b006b37121278a946a88a545e227d61557c97111", "size": 21042197},
-    "1.21.11": {"file": "safety-client-1.21.11.jar", "sha256": "18c5792e08f87d3998e5a85dff17c8c6e66f27262bfd1d4c649d172bde063459", "size": 26209500}
+    "1.21.11": {"file": "safety-client-1.21.11.jar", "sha256": "bdc9e57351536bcb9c2d447d08dd6381251d9f8756a4237ef4890853c65cbd13", "size": 25891945}
   },
   "addons": {}
 }
